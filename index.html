@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rigi Static Preview Test</title>
+<title data-i18n="page_title">Example Store - Rigi Preview Test</title>
 <style>
 :root {
   --bg: #f7f4ff;
   --ink: #1f1f2e;
   --muted: #66637a;
   --brand: #7657ff;
-  --accent: #ff7ab6;
   --line: #e7e0ff;
 }
 * { box-sizing: border-box; }
@@ -32,10 +31,9 @@ header { padding: 48px 24px 32px; text-align: center; }
   color: var(--brand);
   font-weight: 700;
   font-size: 13px;
-  letter-spacing: .04em;
   text-transform: uppercase;
 }
-h1 { margin: 18px auto 12px; max-width: 760px; font-size: clamp(36px, 6vw, 68px); line-height: .95; }
+h1 { margin: 18px auto 12px; font-size: clamp(36px, 6vw, 68px); }
 .intro { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 18px; line-height: 1.6; }
 main { width: min(1120px, calc(100% - 32px)); margin: 0 auto 56px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -52,7 +50,6 @@ main { width: min(1120px, calc(100% - 32px)); margin: 0 auto 56px; }
   font-weight: 800;
 }
 .body { padding: 24px; }
-.sku { margin: 0 0 8px; color: var(--brand); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 h2 { margin: 0 0 12px; font-size: 26px; }
 .description { min-height: 78px; margin: 0 0 18px; color: var(--muted); line-height: 1.55; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
@@ -60,60 +57,91 @@ h2 { margin: 0 0 12px; font-size: 26px; }
 .button { display: inline-flex; width: 100%; justify-content: center; align-items: center; min-height: 46px; border-radius: 16px; background: var(--brand); color: white; text-decoration: none; font-weight: 800; }
 footer { width: min(1120px, calc(100% - 32px)); margin: 0 auto 40px; padding: 28px; border-radius: 28px; background: #1f1f2e; color: white; display: grid; grid-template-columns: 1.3fr 2fr 1fr; gap: 18px; align-items: center; }
 footer h2 { margin: 0; }
-footer p { margin: 0; color: #d7d2eb; line-height: 1.5; }
+footer p { margin: 0; color: #d7d2eb; }
 footer small { color: #bbb4da; text-align: right; }
-.note { width: min(1120px, calc(100% - 32px)); margin: 0 auto 56px; background: white; border: 1px dashed var(--brand); border-radius: 20px; padding: 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
-code { color: #4b32c3; background: #f2efff; padding: 2px 6px; border-radius: 6px; }
 @media (max-width: 860px) { .grid, footer { grid-template-columns: 1fr; } footer small { text-align: left; } }
 </style>
 </head>
 <body>
 <header>
-  <span class="badge">Rigi JSON Parser Static Preview</span>
-  <h1>Example Store</h1>
-  <p class="intro">This mock UI uses the same visible source strings from the JSON file, so it can be used as a simple storefront preview for capture/testing.</p>
+  <span class="badge">Rigi static preview test</span>
+  <h1 data-i18n="site_name">Example Store</h1>
+  <p class="intro" data-i18n="intro_text">This static preview uses data-i18n keys that match the JSON source file.</p>
 </header>
-<main><section class="grid" aria-label="Product catalog">
-    <article class="card" data-product-id="52379">
-      <div class="hero" data-rigi-source="post.52379.title">Product one</div>
+
+<main>
+  <section class="grid">
+    
+    <article class="card">
+      <div class="hero" data-i18n="product1_title">Product one</div>
       <div class="body">
-        <p class="sku">SKU: P-52379</p>
-        <h2 data-rigi-source="post.52379.title">Product one</h2>
-        <p class="description" data-rigi-source="details.52379.settings.0.content">This is translatable content for product one.</p>
-        <div class="chips"><span class="chip" data-rigi-source="details.52379.more_content.0">Blue door</span><span class="chip" data-rigi-source="details.52379.more_content.1">Blue roof</span><span class="chip" data-rigi-source="details.52379.more_content.2">Blue window</span></div>
-        <a class="button" href="/products/product-one" data-rigi-source="cta.52379.label">Buy now</a>
+        <h2 data-i18n="product1_title">Product one</h2>
+        <p class="description" data-i18n="product1_description">This is translatable content for product one.</p>
+        <div class="chips">
+          <span class="chip" data-i18n="product1_feature1">Blue door</span>
+          <span class="chip" data-i18n="product1_feature2">Blue roof</span>
+          <span class="chip" data-i18n="product1_feature3">Blue window</span>
+        </div>
+        <a class="button" href="#" data-i18n="product1_cta">Buy now</a>
       </div>
     </article>
 
-    <article class="card" data-product-id="424242">
-      <div class="hero" data-rigi-source="post.424242.title">Product two</div>
+    
+    <article class="card">
+      <div class="hero" data-i18n="product2_title">Product two</div>
       <div class="body">
-        <p class="sku">SKU: P-424242</p>
-        <h2 data-rigi-source="post.424242.title">Product two</h2>
-        <p class="description" data-rigi-source="details.424242.settings.0.content">This is translatable content for product two.</p>
-        <div class="chips"><span class="chip" data-rigi-source="details.424242.more_content.0">Red door</span><span class="chip" data-rigi-source="details.424242.more_content.1">Red roof</span><span class="chip" data-rigi-source="details.424242.more_content.2">Red window</span></div>
-        <a class="button" href="/products/product-two" data-rigi-source="cta.424242.label">Learn more</a>
+        <h2 data-i18n="product2_title">Product two</h2>
+        <p class="description" data-i18n="product2_description">This is translatable content for product two.</p>
+        <div class="chips">
+          <span class="chip" data-i18n="product2_feature1">Red door</span>
+          <span class="chip" data-i18n="product2_feature2">Red roof</span>
+          <span class="chip" data-i18n="product2_feature3">Red window</span>
+        </div>
+        <a class="button" href="#" data-i18n="product2_cta">Learn more</a>
       </div>
     </article>
 
-    <article class="card" data-product-id="777">
-      <div class="hero" data-rigi-source="post.777.title">Product three</div>
+    
+    <article class="card">
+      <div class="hero" data-i18n="product3_title">Product three</div>
       <div class="body">
-        <p class="sku">SKU: P-777</p>
-        <h2 data-rigi-source="post.777.title">Product three</h2>
-        <p class="description" data-rigi-source="details.777.settings.0.content">This product includes <strong>rich text</strong> & special characters.</p>
-        <div class="chips"><span class="chip" data-rigi-source="details.777.more_content.0">Limited edition</span><span class="chip" data-rigi-source="details.777.more_content.1">Ships worldwide</span><span class="chip" data-rigi-source="details.777.more_content.2">Free returns</span></div>
-        <a class="button" href="/products/product-three" data-rigi-source="cta.777.label">Buy now</a>
+        <h2 data-i18n="product3_title">Product three</h2>
+        <p class="description" data-i18n="product3_description">This product includes <strong>rich text</strong> & special characters.</p>
+        <div class="chips">
+          <span class="chip" data-i18n="product3_feature1">Limited edition</span>
+          <span class="chip" data-i18n="product3_feature2">Ships worldwide</span>
+          <span class="chip" data-i18n="product3_feature3">Free returns</span>
+        </div>
+        <a class="button" href="#" data-i18n="product3_cta">Buy now</a>
       </div>
-    </article></section></main>
+    </article>
+
+  </section>
+</main>
+
 <footer>
-  <h2 data-rigi-source="footer.headline">Need help?</h2>
-  <p data-rigi-source="footer.support_text">Contact our support team 24/7.</p>
-  <small data-rigi-source="footer.legal">© 2026 Example Store. All rights reserved.</small>
+  <h2 data-i18n="footer_headline">Need help?</h2>
+  <p data-i18n="footer_support_text">Contact our support team 24/7.</p>
+  <small data-i18n="footer_legal">© 2026 Example Store. All rights reserved.</small>
 </footer>
-<section class="note">
-  <strong>Preview notes:</strong> This static HTML mockup was generated from <code>rigi_json_parser_test.json</code>.
-  The visible text is what matters for preview capture. The <code>data-rigi-source</code> attributes are helper labels for testing.
-</section>
+
+<script>
+function loadLanguage(lang) {
+  const jsonFile = `index.${lang}.json`;
+  fetch(jsonFile)
+    .then(response => response.json())
+    .then(translations => {
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        if (translations[key]) {
+          element.textContent = translations[key];
+        }
+      });
+      document.documentElement.lang = lang;
+    })
+    .catch(error => console.error('Error loading translations:', error));
+}
+document.addEventListener('DOMContentLoaded', () => loadLanguage('en'));
+</script>
 </body>
 </html>
